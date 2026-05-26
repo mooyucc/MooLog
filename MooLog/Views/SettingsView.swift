@@ -6,6 +6,7 @@
 import SwiftUI
 
 private let customModelToken = "__custom__"
+private let privacyPolicyURL = URL(string: "https://mooyu.cc/moologprivacy.html")!
 
 struct SettingsView: View {
     @Environment(\.dismiss) private var dismiss
@@ -287,6 +288,21 @@ struct SettingsView: View {
                         text: "调用 LLM 前请确认内容可外传",
                         tint: .orange
                     )
+                    Link(destination: privacyPolicyURL) {
+                        HStack(alignment: .center, spacing: 10) {
+                            Image(systemName: "doc.text")
+                                .font(.body)
+                                .foregroundStyle(.secondary)
+                                .frame(width: 20)
+                            Text("用户隐私政策")
+                                .font(.subheadline)
+                                .foregroundStyle(.primary)
+                            Spacer(minLength: 0)
+                            Image(systemName: "arrow.up.right")
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                        }
+                    }
                 }
             }
         }
